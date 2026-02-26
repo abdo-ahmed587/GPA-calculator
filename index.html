@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حساب المعدل التراكمي</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; text-align: center; padding: 50px; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        input, button { padding: 10px; margin: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background-color: #28a745; color: white; cursor: pointer; border: none; }
+        #result { font-size: 1.5rem; color: #007bff; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>حساب الـ GPA</h2>
+        <div id="subjects-container">
+            <div>
+                <input type="text" placeholder="اسم المادة" class="subject-name">
+                <input type="number" placeholder="عدد الساعات" class="credit-hours">
+                <input type="text" placeholder="التقدير (A+, B...)" class="grade">
+            </div>
+        </div>
+        <button onclick="addSubject()">إضافة مادة أخرى</button>
+        <button onclick="calculateGPA()">احسب المعدل</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function addSubject() {
+    const container = document.getElementById('subjects-container');
+    const newDiv = document.createElement('div');
+    newDiv.innerHTML = `
+        <input type="text" placeholder="اسم المادة" class="subject-name">
+        <input type="number" placeholder="عدد الساعات" class="credit-hours">
+        <input type="text" placeholder="التقدير (A+, B...)" class="grade">
+    `;
+    container.appendChild(newDiv);
+}
+
+function calculateGPA() {
+    const hoursInput = document.querySelectorAll('.credit-hours');
+    const gradesInput = document.querySelectorAll('.grade');
+    
+    let totalPoints = 0;
+    let totalHours = 0;
+
+    for (let i = 0; i < hoursInput.length; i++) {
+        let hours = parseFloat(hoursInput[i].value);
+        let grade = gradesInput[i].value.toUpperCase();
+        let points = 0;
+
+        // نفس المنطق بتاعك في C++
+        if (grade === "A+") points = 4.0;
+        else if (grade === "A") points = 3.7;
+        else if (grade === "A-") points = 3.4;
+        else if (grade === "B+") points = 3.2;
+        else if (grade === "B") points = 3.0;
+        else if (grade === "B-") points = 2.8;
+        else if (grade === "C+") points = 2.6;
+        else if (grade === "C") points = 2.4;
+        else if (grade === "C-") points = 2.2;
+        else if (grade === "D+") points = 2.0;
+        else if (grade === "D") points = 1.5;
+        else if (grade === "D-") points = 1.0;
+        else points = 0;
+
+        if (!isNaN(hours)) {
+            totalPoints += (points * hours);
+            totalHours += hours;
+        }
+    }
+
+    const gpa = totalHours > 0 ? (totalPoints / totalHours).toFixed(2) : 0;
+    document.getElementById('result').innerText = "معدلك التراكمي هو: " + gpa;
+}
+    </script>
+</body>
+</html>
